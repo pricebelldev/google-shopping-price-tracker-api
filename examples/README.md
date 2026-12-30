@@ -56,4 +56,4 @@ export PRICEBELL_API_KEY="your-api-key"   # https://www.pricebell.dev/signup
 | Node.js | [`nodejs/delete_product.mjs`](nodejs/delete_product.mjs) |
 | Node.js | [`nodejs/account.mjs`](nodejs/account.mjs) |
 
-Questions? Read the [API reference](https://www.pricebell.dev/docs).
+Questions? Read the [API reference](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api).

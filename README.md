@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://www.pricebell.dev"><img src="images/banner.png" alt="Google Shopping Price Tracker API by PriceBell" width="100%"></a>
+  <a href="https://www.pricebell.dev?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=google-shopping-price-tracker-api"><img src="images/banner.png" alt="Google Shopping Price Tracker API by PriceBell" width="100%"></a>
 </p>
 
 # Google Shopping Price Tracker API
 
-[![Get API key](https://img.shields.io/badge/PriceBell-Get%20an%20API%20key-111827)](https://www.pricebell.dev/signup) [![API docs](https://img.shields.io/badge/Docs-API%20reference-0EA5E9)](https://www.pricebell.dev/docs) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Get API key](https://img.shields.io/badge/PriceBell-Get%20an%20API%20key-111827)](https://www.pricebell.dev/signup?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api) [![API docs](https://img.shields.io/badge/Docs-API%20reference-0EA5E9)](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **PriceBell Google Shopping Price Tracker API** manages a watchlist of Google Shopping products: add a product link or ID, get it checked on schedule in its country, then read, change, re-check or remove it.
 
@@ -48,7 +48,7 @@ Use it for price monitoring, competitor pricing, MAP monitoring, deal apps and i
 
 ## How it works
 
-1. **[Create a PriceBell account](https://www.pricebell.dev/signup)** and copy your API key from [your account](https://www.pricebell.dev/app#api).
+1. **[Create a PriceBell account](https://www.pricebell.dev/signup?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api)** and copy your API key from [your account](https://www.pricebell.dev/app?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api#api).
 2. **Call `https://www.pricebell.dev/api/v1`** with the header `Authorization: Bearer YOUR_API_KEY`.
 3. **Use the result** in your app, or let PriceBell email you when a price moves.
 
@@ -62,7 +62,7 @@ pip install requests        # Python
 
 Adds a product ID or a Google Shopping link to your watchlist. A product ID alone works only for a product PriceBell already knows in that country (a search result, or one added by its link before): otherwise send its Google Shopping link. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's done (up to 45 seconds). Each price check of a tracked product in one country costs 1 credit; a product checked daily uses about 30 credits a month. Each alert email costs 1 credit, whatever the plan; without enough credits, the alert isn't sent. Without credits the product is added and its first check waits. What Google Shopping answers shows on the product (last_error), never as an error here. Adding a product you already track returns it unchanged, with status 200.
 
-`POST https://www.pricebell.dev/api/v1/products` · **1 credit per price check** · [API reference](https://www.pricebell.dev/docs)
+`POST https://www.pricebell.dev/api/v1/products` · **1 credit per price check** · [API reference](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api)
 
 ### Request parameters
 
@@ -213,7 +213,7 @@ Example response from the API reference, abridged.
 
 Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with google_product_id (and marketplace) to know if a product is tracked, or with filter to get the same lists as the app's tabs.
 
-`GET https://www.pricebell.dev/api/v1/products` · **No credit** · [API reference](https://www.pricebell.dev/docs)
+`GET https://www.pricebell.dev/api/v1/products` · **No credit** · [API reference](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api)
 
 ### Request parameters
 
@@ -374,7 +374,7 @@ Example response from the API reference, abridged.
 
 The product's latest state and every price read of the period, oldest first. The history covers every read of this product ID on this marketplace, including those made before you added it, so a product added today can come with months of prices; created_at says when you added it. A price the store gave in another currency than the marketplace's isn't part of it. A history of more than 5000 points is thinned evenly, keeping its first and last point. The free plan reads the last 30 days: history_limited says when the period asked for was cut.
 
-`GET https://www.pricebell.dev/api/v1/products/{id}` · **No credit** · [API reference](https://www.pricebell.dev/docs)
+`GET https://www.pricebell.dev/api/v1/products/{id}` · **No credit** · [API reference](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api)
 
 ### Request parameters
 
@@ -520,7 +520,7 @@ Example response from the API reference, abridged.
 
 Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, offered again, target price) email for the first 5 products added among the active ones with an alert set; the others stay tracked, without emails (alerts_paused: true), until one of those has its alert turned off or is paused. A plan or a credit pack alerts on every product. alert_on_drop and target_price can be set on any product either way.
 
-`PATCH https://www.pricebell.dev/api/v1/products/{id}` · **No credit** · [API reference](https://www.pricebell.dev/docs)
+`PATCH https://www.pricebell.dev/api/v1/products/{id}` · **No credit** · [API reference](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api)
 
 ### Request parameters
 
@@ -670,7 +670,7 @@ Example response from the API reference, abridged.
 
 Asks for a check right away (1 credit), at most once per 5 minutes; earlier calls return the product unchanged. A paused product has to be resumed first. The check runs in the background; with wait=true the answer waits for it. Read last_error if it didn't go through.
 
-`POST https://www.pricebell.dev/api/v1/products/{id}/check` · **1 credit** · [API reference](https://www.pricebell.dev/docs)
+`POST https://www.pricebell.dev/api/v1/products/{id}/check` · **1 credit** · [API reference](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api)
 
 ### Request parameters
 
@@ -816,7 +816,7 @@ Example response from the API reference, abridged.
 
 Removes the product and its price history.
 
-`DELETE https://www.pricebell.dev/api/v1/products/{id}` · **No credit** · [API reference](https://www.pricebell.dev/docs)
+`DELETE https://www.pricebell.dev/api/v1/products/{id}` · **No credit** · [API reference](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api)
 
 ### Request parameters
 
@@ -884,7 +884,7 @@ Example response from the API reference, abridged.
 
 Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read, and the API and MCP requests made this month out of the plan's. Not counted as a request. Requests are counted per calendar month (UTC) and per minute, in the space a key works in, on its owner's plan: 200 and 30 a minute on the free plan, 5,000 and 60 with credit packs, 5,000 and 60 with Starter, 50,000 and 120 with Pro, 500,000 and 300 with Business, 1,000,000 and 500 with Scale, 2,500,000 and 1000 with Volume, 5,000,000 and 2000 with Enterprise. Over MCP, each tool call is one request. Every counted answer tells the month's quota in X-RateLimit-Limit, what's left in X-RateLimit-Remaining and when it starts again in X-RateLimit-Reset (Unix seconds). Past the month's requests, the API answers 402 api_limit until the 1st, with the plan that has more; past the minute's, 429 rate_limited with Retry-After (seconds to wait) and the minute's quota in the X-RateLimit headers. A refused request isn't counted. At most 8 requests of an account run at once. GET /account (get_account), which says how many are left, isn't counted. The free plan reads the last 30 days of price history; a plan or a credit pack opens all of it.
 
-`GET https://www.pricebell.dev/api/v1/account` · **No credit** · [API reference](https://www.pricebell.dev/docs)
+`GET https://www.pricebell.dev/api/v1/account` · **No credit** · [API reference](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api)
 
 ### Request parameters
 
@@ -1029,11 +1029,11 @@ Ready-to-run examples live in [`examples/`](examples); each reads your key from 
 
 ### How do I authenticate?
 
-[Create a PriceBell account](https://www.pricebell.dev/signup), copy your API key from [your account](https://www.pricebell.dev/app#api) and send it as `Authorization: Bearer YOUR_API_KEY` with every request to `https://www.pricebell.dev/api/v1`. Keys start with `pb_`.
+[Create a PriceBell account](https://www.pricebell.dev/signup?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api), copy your API key from [your account](https://www.pricebell.dev/app?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api#api) and send it as `Authorization: Bearer YOUR_API_KEY` with every request to `https://www.pricebell.dev/api/v1`. Keys start with `pb_`.
 
 ### How much does it cost?
 
-`POST /products`: 1 credit per price check, `GET /products`: No credit, `GET /products/{id}`: No credit, `PATCH /products/{id}`: No credit, `POST /products/{id}/check`: 1 credit, `DELETE /products/{id}`: No credit, `GET /account`: No credit. PriceBell is free for 5 products; a product checked daily in one country uses about 30 credits a month, each alert email costs 1 credit and failed checks are refunded. See [PriceBell pricing](https://www.pricebell.dev/pricing).
+`POST /products`: 1 credit per price check, `GET /products`: No credit, `GET /products/{id}`: No credit, `PATCH /products/{id}`: No credit, `POST /products/{id}/check`: 1 credit, `DELETE /products/{id}`: No credit, `GET /account`: No credit. PriceBell is free for 5 products; a product checked daily in one country uses about 30 credits a month, each alert email costs 1 credit and failed checks are refunded. See [PriceBell pricing](https://www.pricebell.dev/pricing?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api).
 
 ### How long does the first check take?
 
@@ -1082,19 +1082,19 @@ Use PriceBell from your own language with a typed client:
 
 ## Support
 
-- 📚 Read the [API reference](https://www.pricebell.dev/docs).
+- 📚 Read the [API reference](https://www.pricebell.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api).
 - ✉️ Write to [contact@pricebell.dev](mailto:contact@pricebell.dev).
-- 🔑 [Get your API key](https://www.pricebell.dev/signup).
+- 🔑 [Get your API key](https://www.pricebell.dev/signup?utm_source=github&utm_medium=referral&utm_campaign=google-shopping-price-tracker-api).
 
 ---
 
 <p align="center">
-  <a href="https://www.pricebell.dev">
+  <a href="https://www.pricebell.dev?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=google-shopping-price-tracker-api">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="PriceBell" height="28">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.pricebell.dev">PriceBell</a>. Examples are released under the MIT license.</sub>
+  <sub>Built by <a href="https://www.pricebell.dev?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=google-shopping-price-tracker-api">PriceBell</a>. Examples are released under the MIT license.</sub>
 </p>
